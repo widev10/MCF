@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<adtree>
+  <!-- ROOT: OR Gate -->
+  <node refinement="disjunctive">
+    <label>Compromise AusGov System (AI ZDA)</label>
+    <comment>Root Goal (r): Autonomous AI Agent Zero-Day Attack</comment>
+
+    <!-- CABANG 1: OR Credential & Network Pivot -->
+    <node refinement="disjunctive">
+      <label>OR: Credential &amp; Network Pivot</label>
+      <comment>Subtree CNP</comment>
+
+      <!-- Attacker 1 + Defender 1 (INH) -->
+      <node refinement="disjunctive">
+        <label>AA: AI Spear-Phishing</label>
+        <comment>beta_A = [5, 11], CVSS_E = 0.85</comment>
+        <node refinement="disjunctive" switchRole="yes">
+          <label>CoTM: Telemetry Monitoring</label>
+          <comment>INH Defender: beta_D = [1, 6], B_d = 3, mu = 1</comment>
+        </node>
+      </node>
+
+      <!-- Attacker 2 + Defender 2 (INH) -->
+      <node refinement="disjunctive">
+        <label>TIJ: 0-Day Token Hijack</label>
+        <comment>beta_A = [6, 12], CVSS_E = 0.90</comment>
+        <node refinement="disjunctive" switchRole="yes">
+          <label>SNI: Phish-Resistant MFA</label>
+          <comment>INH Defender: beta_D = [2, 7], B_d = 3, mu = 1</comment>
+        </node>
+      </node>
+
+      <!-- Attacker 3 + Defender 3 (INH) -->
+      <node refinement="disjunctive">
+        <label>RCE: Gov Portal 0-Day</label>
+        <comment>beta_A = [7, 14], CVSS_E = 1.00</comment>
+        <node refinement="disjunctive" switchRole="yes">
+          <label>ARS: Virtual Patching</label>
+          <comment>INH Defender: beta_D = [0, 5], B_d = 2, mu = 1</comment>
+        </node>
+      </node>
+    </node>
+
+    <!-- CABANG 2: OR Escalation & Undetected Vector -->
+    <node refinement="disjunctive">
+      <label>OR: Escalation &amp; Undetected</label>
+      <comment>Subtree EPE</comment>
+
+      <!-- Attacker 4 + Defender 4 (INH) -->
+      <node refinement="disjunctive">
+        <label>KSP: Kernel PrivEsc 0-Day</label>
+        <comment>beta_A = [4, 10], CVSS_E = 0.75</comment>
+        <node refinement="disjunctive" switchRole="yes">
+          <label>AD: ACSC App Control</label>
+          <comment>INH Defender: beta_D = [3, 9], B_d = 4, mu = 1</comment>
+        </node>
+      </node>
+
+      <!-- Attacker 5 + Defender 5 (INH) -->
+      <node refinement="disjunctive">
+        <label>UND: Novel AI Vector</label>
+        <comment>beta_A = [3, 18], CVSS_E = 0.95 (High Epistemic Uncertainty)</comment>
+        <node refinement="disjunctive" switchRole="yes">
+          <label>UND_CTRL: Zero-Trust Isolate</label>
+          <comment>INH Defender: beta_D = [0, 10], B_d = 2, mu = 1</comment>
+        </node>
+      </node>
+    </node>
+
+  </node>
+</adtree>

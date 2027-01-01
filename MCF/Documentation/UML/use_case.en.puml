@@ -1,0 +1,65 @@
+@startuml
+' English-language labels.
+' Monochrome layout optimized for print and journal figures.
+top to bottom direction
+skinparam shadowing false
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam defaultFontName Arial
+skinparam usecase {
+  BackgroundColor White
+  BorderColor Black
+  ArrowColor Black
+}
+skinparam rectangle {
+  BorderColor Black
+}
+
+actor "Analis" as Analyst
+
+rectangle "MCF: Attack-Defense Tree Analysis" {
+  package "Input and model preparation" {
+    usecase "Import Attack-Defense Tree" as UC_Import
+    usecase "Provide attack and defense\ncost parameters" as UC_Parameters
+    usecase "Set defense budget (B)" as UC_Budget
+    usecase "Review imported tree\nand parameters" as UC_Review
+
+    usecase "Select ADTool XML file" as UC_Select
+    usecase "Validate XML and\nconstruct source tree" as UC_Parse
+    usecase "Enter β_A, β_D,\nand κ_D" as UC_Enter
+  }
+
+  package "Defense analysis" {
+    usecase "Analyze defense\nconfigurations" as UC_Analyze
+    usecase "Compile source tree\nto evaluator model" as UC_Compile
+    usecase "Evaluate configurations\nwithin budget" as UC_Evaluate
+    usecase "Rank configurations and\nidentify priority attack steps" as UC_Rank
+  }
+
+  package "Results" {
+    usecase "Review analysis report" as UC_Report
+    usecase "View feasible options,\nresidual costs, and ranking" as UC_ViewResults
+  }
+}
+
+Analyst -- UC_Import
+Analyst -- UC_Parameters
+Analyst -- UC_Budget
+Analyst -- UC_Review
+Analyst -- UC_Analyze
+Analyst -- UC_Report
+
+UC_Import ..> UC_Select : <<include>>
+UC_Import ..> UC_Parse : <<include>>
+UC_Parameters ..> UC_Enter : <<include>>
+UC_Analyze ..> UC_Compile : <<include>>
+UC_Analyze ..> UC_Evaluate : <<include>>
+UC_Analyze ..> UC_Rank : <<include>>
+UC_Report ..> UC_ViewResults : <<include>>
+
+note bottom of UC_Evaluate
+  A configuration is feasible when
+  total deployment cost ≤ B.
+end note
+@enduml

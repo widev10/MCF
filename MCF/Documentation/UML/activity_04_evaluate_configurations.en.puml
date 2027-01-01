@@ -1,0 +1,20 @@
+@startuml
+' English-language labels.
+|Thinker|
+start
+:Receive the evaluator model, Defense list, and B;
+:Validate Defense IDs and budget;
+:Prepare all active/inactive subsets;
+while (More subsets available?) is (yes)
+  :Calculate the total deployment cost κ_D;
+  if (Total κ_D <= B?) then (yes)
+    :Evaluate BAS, OR, AND, and INH;
+    :Minimize the resulting S_δ interval set;
+    :Store the feasible DefenseConfiguration;
+  else (no)
+    :Ignore subsets that exceed the budget;
+  endif
+endwhile (no)
+:Return feasible configurations;
+stop
+@enduml

@@ -1,0 +1,129 @@
+@startuml
+' Keterangan berbahasa Indonesia.
+skinparam classAttributeIconSize 0
+
+package "Absorb" {
+  class ADTNode {
+    +label: str
+    +refinement: str
+    +comment: str
+    +switch_role: bool
+    +role: str
+    +interval: (float, float)?
+    +deployment_cost: float?
+    +children: List<ADTNode>
+  }
+  class AbsorbCLI <<module>> {
+    +main(argv)
+    +collect_analysis_inputs(root)
+    +read_budget(): float
+  }
+}
+
+package "Kompilator" {
+  interface SourceNode <<Protocol>> {
+    label: str
+    refinement: str
+    role: str
+    interval: (float, float)?
+    deployment_cost: float?
+    children: Sequence<SourceNode>
+  }
+  class InputRequirement {
+    +path: tuple[int, ...]
+    +label: str
+    +role: str
+    +is_defense: bool
+  }
+  class CompiledTree {
+    +root: TreeNode
+    +defenses: tuple[Defense, ...]
+    +defense_labels: Mapping
+    +attack_bas_labels: Mapping
+  }
+  class ImportedTreeAnalysis {
+    +feasible: tuple[DefenseConfiguration, ...]
+    +ranked: tuple[DefenseConfiguration, ...]
+    +defense_labels: Mapping
+    +priority_attack_nodes: tuple[AttackNodePriority, ...]
+  }
+  class AttackNodePriority {
+    +node_id: str
+    +label: str
+  }
+  class CompilerAPI <<module>> {
+    +input_requirements(root): tuple[InputRequirement, ...]
+    +compile_tree(root): CompiledTree
+    +analyze_imported_tree(root, budget): ImportedTreeAnalysis
+    +run_analysis(root, budget): ImportedTreeAnalysis
+  }
+}
+
+package "Evaluator" {
+  class Interval {
+    +lower: float
+    +upper: float
+  }
+  class IntervalSet {
+    +intervals: tuple[Interval, ...]
+    +alternative(other): IntervalSet
+    +combine(other): IntervalSet
+  }
+  enum NodeKind {
+    BAS
+    OR
+    AND
+    INH
+  }
+  class TreeNode {
+    +node_id: str
+    +kind: NodeKind
+    +children: tuple[TreeNode, ...]
+    +attack_cost: Interval?
+    +defense_id: str?
+  }
+  class Defense {
+    +defense_id: str
+    +penalty: Interval
+    +deployment_cost: float
+    +mode: int
+  }
+  class DefenseConfiguration {
+    +active_defenses: tuple[str, ...]
+    +deployment_cost: float
+    +result: IntervalSet
+  }
+  class TreeAnalysis {
+    +feasible: tuple[DefenseConfiguration, ...]
+    +ranked: tuple[DefenseConfiguration, ...]
+    +priority_bas_ids: tuple[str, ...]
+  }
+  class ThinkerAPI <<module>> {
+    +evaluate_tree(root, defenses, active_defenses): IntervalSet
+    +enumerate_configurations(root, defenses, budget): tuple
+    +rank_configurations(configurations, criterion): tuple
+    +analyze_tree(root, defenses, budget): TreeAnalysis
+  }
+}
+
+ADTNode ..|> SourceNode
+ADTNode "1" *-- "0..*" ADTNode : anak
+AbsorbCLI ..> ADTNode : membentuk dan mengisi
+AbsorbCLI ..> CompilerAPI : menyerahkan tree dan budget
+CompilerAPI ..> InputRequirement : menentukan input
+CompilerAPI ..> CompiledTree : mengompilasi
+CompilerAPI ..> ThinkerAPI : meminta analisis
+CompiledTree *-- "1" TreeNode : root
+CompiledTree o-- "0..*" Defense : pertahanan
+CompiledTree ..> ADTNode : label sumber
+TreeNode --> NodeKind
+TreeNode "1" *-- "0..*" TreeNode : anak
+TreeNode --> "0..1" Interval : biaya serangan
+TreeNode ..> Defense : defense_id pada INH
+IntervalSet "1" o-- "0..*" Interval : interval
+Defense --> Interval : penalti β_D
+DefenseConfiguration --> IntervalSet : hasil S_δ
+TreeAnalysis o-- "0..*" DefenseConfiguration : feasible / berperingkat
+ImportedTreeAnalysis o-- "0..*" DefenseConfiguration : feasible / berperingkat
+ImportedTreeAnalysis o-- "0..*" AttackNodePriority : node prioritas
+@enduml

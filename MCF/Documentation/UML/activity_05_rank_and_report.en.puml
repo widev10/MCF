@@ -1,0 +1,24 @@
+@startuml
+' English-language labels.
+|Thinker|
+start
+:Receive all feasible configurations;
+if (Are there feasible configurations?) then (yes)
+  :Sort by the min_lower criterion;
+  :Select the result with the highest score;
+  :For ties, prefer the lower deployment cost;
+  :Trace BAS along the minimum residual path;
+else (no)
+  :Generate analysis without ranking;
+endif
+:Return TreeAnalysis to the Compiler;
+
+|Compiler|
+:Map BAS and Defense IDs to source labels;
+:Format the configuration list, S_δ,
+cost, and remaining budget;
+
+|User|
+:Display the analysis report in the terminal;
+stop
+@enduml

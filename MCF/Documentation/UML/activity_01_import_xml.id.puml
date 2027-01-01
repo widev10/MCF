@@ -1,0 +1,40 @@
+@startuml
+' Keterangan berbahasa Indonesia.
+|Pengguna|
+start
+:Pilih berkas XML melalui argumen,
+dialog, atau terminal;
+
+|Absorb|
+:Normalisasi path dan validasi ekstensi/keberadaan;
+while (Apakah path tidak valid?) is (ya)
+  :Tampilkan kesalahan;
+  if (Mode CLI berbasis argumen?) then (ya)
+    stop
+  else (tidak)
+    |Pengguna|
+    :Pilih atau masukkan path lain;
+    |Absorb|
+    :Normalisasi dan validasi kembali;
+  endif
+endwhile (tidak)
+:Muat XML;
+if (Apakah XML dapat dibaca dan strukturnya valid?) then (ya)
+  :Pastikan root berupa adtree dan memiliki tepat satu node root;
+  :Validasi label, refinement, dan switchRole;
+else (tidak)
+  :Tampilkan kesalahan XML;
+  if (Mode CLI berbasis argumen?) then (ya)
+    stop
+  else (tidak)
+    |Pengguna|
+    :Pilih atau masukkan berkas XML lain;
+    |Absorb|
+    :Muat ulang dan validasi XML;
+  endif
+endif
+:Parse ADTNode secara rekursif;
+:Turunkan role berdasarkan switchRole;
+:Teruskan tree sumber ke proses pengumpulan input;
+stop
+@enduml

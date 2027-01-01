@@ -1,0 +1,23 @@
+@startuml
+' English-language labels.
+|Compiler|
+start
+:Receive source tree and budget B;
+:Ensure the root acts as Attacker;
+:Traverse nodes and collect effective Attacker children;
+if (Does the Attacker node have attack children?) then (yes)
+  :Map conjunctive refinement to AND;
+  :Map disjunctive refinement to OR;
+  :Compile children recursively;
+else (no)
+  :Ensure interval β_A is available;
+  :Create BAS and label its source;
+endif
+:Find Defender options on the related branch;
+:Ensure β_D and κ_D are available;
+:Create Defense with μ=1;
+:Attach INH to the nearest ancestor Attacker;
+:Create CompiledTree and label map;
+:Return evaluator model, Defense, and B;
+stop
+@enduml

@@ -1,0 +1,31 @@
+@startuml
+' English-language labels.
+|Absorb|
+start
+:Receive ADTNode from the import process;
+|Compiler|
+:Determine input requirements from the tree structure;
+if (Are there Attack BAS nodes or defense options?) then (yes)
+  |Absorb|
+  :Display input instructions;
+  |User|
+  :Enter β_A for each Attack BAS;
+  :Enter β_D and κ_D for each defense option;
+  while (Any invalid value?) is (yes)
+    :Re-enter the requested value;
+  endwhile (no)
+  :Enter defense budget B;
+  while (Is B not a finite non-negative number?) is (yes)
+    :Re-enter B;
+  endwhile (no)
+  |Absorb|
+  :Populate ADTNode values according to path indices;
+  :Display the tree with parameters;
+  :Pass the tree and B to compilation;
+else (no)
+  |Absorb|
+  :Report that the tree has no analysis requirements;
+  stop
+endif
+stop
+@enduml

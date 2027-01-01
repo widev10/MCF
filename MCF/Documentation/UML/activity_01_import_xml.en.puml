@@ -1,0 +1,40 @@
+@startuml
+' English-language labels.
+|User|
+start
+:Select XML file via argument,
+dialog, or terminal;
+
+|Absorb|
+:Normalize path and validate extension/existence;
+while (Is path invalid?) is (yes)
+  :Display error;
+  if (Argument-based CLI mode?) then (yes)
+    stop
+  else (no)
+    |User|
+    :Select or enter another path;
+    |Absorb|
+    :Normalize and validate again;
+  endif
+endwhile (no)
+:Load XML;
+if (Can XML be read and structure validated?) then (yes)
+  :Ensure root is adtree and exactly one root node;
+  :Validate label, refinement, and switchRole;
+else (no)
+  :Display XML error;
+  if (Argument-based CLI mode?) then (yes)
+    stop
+  else (no)
+    |User|
+    :Select or enter another XML file;
+    |Absorb|
+    :Reload and validate XML;
+  endif
+endif
+:Parse ADTNode recursively;
+:Derive role from switchRole;
+:Pass source tree to input collection process;
+stop
+@enduml

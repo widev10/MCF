@@ -5,20 +5,20 @@ start
 dialog, atau terminal;
 
 |Absorb|
-:Normalisasi path dan validasi ekstensi/keberadaan;
-if (Path valid?) then (ya)
-  :Muat XML dan validasi root serta node;
-else (tidak)
+:Normalisasi path, muat XML,
+dan validasi struktur;
+while (Path atau XML tidak valid?) is (ya)
   :Tampilkan kesalahan;
   if (Mode argumen CLI?) then (ya)
     stop
   else (tidak)
     |Pengguna|
-    :Masukkan atau pilih path lain;
+    :Pilih atau masukkan path lain;
     |Absorb|
-    :Ulangi validasi path;
+    :Normalisasi path, muat XML,
+dan validasi struktur;
   endif
-endif
+endwhile (tidak)
 
 :Parse ADTNode secara rekursif;
 :Turunkan role dari switchRole;

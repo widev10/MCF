@@ -1,23 +1,23 @@
 @startuml
 |Thinker|
 start
-:Terima semua konfigurasi feasible;
-if (Ada konfigurasi feasible?) then (ya)
-  :Urutkan dengan kriteria min_lower;
-  :Pilih hasil dengan skor tertinggi;
-  :Jika seri, dahulukan biaya deployment lebih rendah;
-  :Telusuri BAS pada jalur residual minimum;
-else (tidak)
-  :Hasilkan analisis tanpa ranking;
+:Receive all feasible configurations;
+if (Are there feasible configurations?) then (yes)
+  :Sort by the min_lower criterion;
+  :Select the result with the highest score;
+  :For ties, prefer the lower deployment cost;
+  :Trace BAS along the minimum residual path;
+else (no)
+  :Generate analysis without ranking;
 endif
-:Kembalikan TreeAnalysis ke Compiler;
+:Return TreeAnalysis to the Compiler;
 
 |Compiler|
-:Petakan ID BAS dan Defense ke label sumber;
-:Format daftar konfigurasi, S_δ,
-biaya dan sisa budget;
+:Map BAS and Defense IDs to source labels;
+:Format the configuration list, S_δ,
+cost, and remaining budget;
 
 |Pengguna|
-:Tampilkan laporan analisis di terminal;
+:Display the analysis report in the terminal;
 stop
 @enduml

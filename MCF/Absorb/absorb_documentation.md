@@ -9,7 +9,7 @@ analisis ke file.
 
 | File | Tanggung jawab |
 |---|---|
-| [`absorb.py`](./absorb.py) | Entry point CLI; mengatur urutan pemilihan file, pemuatan tree, input pengguna, tampilan tree, dan pemanggilan compiler. |
+| [`absorb.py`](./absorb.py) | Entry point CLI, untuk mengatur urutan pemilihan file, pemuatan tree, input pengguna, tampilan tree, dan pemanggilan compiler. |
 | [`absorb_xml.py`](./absorb_xml.py) | Memvalidasi path dan struktur XML, membentuk `ADTNode`, menghitung role dari `switchRole`, serta memformat tree untuk terminal. |
 | [`absorb_inputs.py`](./absorb_inputs.py) | Menentukan kebutuhan input melalui compiler dan meminta interval, biaya deployment pertahanan, serta budget. |
 | `absorb_documentation.md` | Dokumentasi alur dan batas tanggung jawab folder ini. |

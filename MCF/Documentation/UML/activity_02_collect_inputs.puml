@@ -1,0 +1,30 @@
+@startuml
+|Absorb|
+start
+:Terima ADTNode dari proses impor;
+|Compiler|
+:Tentukan kebutuhan input dari struktur tree;
+if (Ada Attack BAS atau opsi pertahanan?) then (ya)
+  |Absorb|
+  :Tampilkan petunjuk pengisian;
+  |Pengguna|
+  :Masukkan β_A pada setiap Attack BAS;
+  :Masukkan β_D dan κ_D pada setiap opsi pertahanan;
+  while (Nilai tidak valid?) is (ya)
+    :Masukkan ulang nilai yang diminta;
+  endwhile (tidak)
+  :Masukkan budget pertahanan B;
+  while (B bukan angka finite nonnegatif?) is (ya)
+    :Masukkan ulang B;
+  endwhile (tidak)
+  |Absorb|
+  :Isi nilai pada ADTNode sesuai indeks path;
+  :Tampilkan tree beserta parameter;
+  :Serahkan tree dan B untuk kompilasi;
+else (tidak)
+  |Absorb|
+  :Laporkan bahwa tree tidak memiliki kebutuhan analisis;
+  stop
+endif
+stop
+@enduml

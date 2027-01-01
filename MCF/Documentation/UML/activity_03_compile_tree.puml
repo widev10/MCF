@@ -1,22 +1,22 @@
 @startuml
 |Compiler|
 start
-:Terima tree sumber dan budget B;
-:Pastikan root berperan Attacker;
-:Telusuri node dan kumpulkan anak Attacker efektif;
-if (Node Attacker memiliki anak serangan?) then (ya)
-  :Petakan refinement conjunctive ke AND;
-  :Petakan refinement disjunctive ke OR;
-  :Kompilasi anak secara rekursif;
-else (tidak)
-  :Pastikan interval β_A tersedia;
-  :Bentuk BAS dan label sumbernya;
+:Receive source tree and budget B;
+:Ensure the root acts as Attacker;
+:Traverse nodes and collect effective Attacker children;
+if (Does the Attacker node have attack children?) then (yes)
+  :Map conjunctive refinement to AND;
+  :Map disjunctive refinement to OR;
+  :Compile children recursively;
+else (no)
+  :Ensure interval β_A is available;
+  :Create BAS and label its source;
 endif
-:Temukan opsi Defender pada cabang terkait;
-:Pastikan β_D dan κ_D tersedia;
-:Bentuk Defense dengan μ=1;
-:Lampirkan INH ke ancestor Attacker terdekat;
-:Bentuk CompiledTree dan peta label;
-:Serahkan model evaluator, Defense, dan B;
+:Find Defender options on the related branch;
+:Ensure β_D and κ_D are available;
+:Create Defense with μ=1;
+:Attach INH to the nearest ancestor Attacker;
+:Create CompiledTree and label map;
+:Return evaluator model, Defense, and B;
 stop
 @enduml

@@ -1,39 +1,39 @@
 @startuml
-|Pengguna|
+|User|
 start
-:Pilih file XML via argumen,
-dialog, atau terminal;
+:Select XML file via argument,
+dialog, or terminal;
 
 |Absorb|
-:Normalisasi path dan validasi ekstensi/keberadaan;
-while (Path tidak valid?) is (ya)
-  :Tampilkan kesalahan;
-  if (Mode argumen CLI?) then (ya)
+:Normalize path and validate extension/existence;
+while (Is path invalid?) is (yes)
+  :Display error;
+  if (Argument-based CLI mode?) then (yes)
     stop
-  else (tidak)
-    |Pengguna|
-    :Pilih atau masukkan path lain;
+  else (no)
+    |User|
+    :Select or enter another path;
     |Absorb|
-    :Normalisasi dan validasi ulang;
+    :Normalize and validate again;
   endif
-endwhile (tidak)
-:Muat XML;
-if (XML dapat dibaca dan struktur valid?) then (ya)
-  :Pastikan root adtree dan satu node root;
-  :Validasi label, refinement, dan switchRole;
-else (tidak)
-  :Tampilkan kesalahan XML;
-  if (Mode argumen CLI?) then (ya)
+endwhile (no)
+:Load XML;
+if (Can XML be read and structure validated?) then (yes)
+  :Ensure root is adtree and exactly one root node;
+  :Validate label, refinement, and switchRole;
+else (no)
+  :Display XML error;
+  if (Argument-based CLI mode?) then (yes)
     stop
-  else (tidak)
-    |Pengguna|
-    :Pilih atau masukkan file XML lain;
+  else (no)
+    |User|
+    :Select or enter another XML file;
     |Absorb|
-    :Muat ulang dan validasi XML;
+    :Reload and validate XML;
   endif
 endif
-:Parse ADTNode secara rekursif;
-:Turunkan role dari switchRole;
-:Serahkan tree sumber ke proses pengumpulan input;
+:Parse ADTNode recursively;
+:Derive role from switchRole;
+:Pass source tree to input collection process;
 stop
 @enduml

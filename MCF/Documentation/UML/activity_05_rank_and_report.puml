@@ -17,7 +17,7 @@ endif
 :Format the configuration list, S_δ,
 cost, and remaining budget;
 
-|Pengguna|
+|User|
 :Display the analysis report in the terminal;
 stop
 @enduml

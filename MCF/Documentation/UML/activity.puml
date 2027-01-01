@@ -1,0 +1,70 @@
+@startuml
+|Pengguna|
+start
+:Pilih file XML via argumen,
+dialog, atau terminal;
+
+|Absorb|
+:Normalisasi path dan validasi ekstensi/keberadaan;
+if (Path valid?) then (ya)
+  :Muat XML dan validasi root serta node;
+else (tidak)
+  :Tampilkan kesalahan;
+  if (Mode argumen CLI?) then (ya)
+    stop
+  else (tidak)
+    |Pengguna|
+    :Masukkan atau pilih path lain;
+    |Absorb|
+    :Ulangi validasi path;
+  endif
+endif
+
+:Parse ADTNode secara rekursif;
+:Turunkan role dari switchRole;
+:Tentukan kebutuhan input melalui compiler;
+if (Ada BAS atau opsi pertahanan?) then (ya)
+  |Pengguna|
+  :Masukkan β_A untuk setiap Attack BAS;
+  :Masukkan β_D dan κ_D untuk setiap opsi pertahanan;
+  while (Input tidak valid?) is (ya)
+    :Masukkan ulang nilai yang diminta;
+  endwhile (tidak)
+  :Masukkan budget pertahanan B;
+  while (B tidak valid?) is (ya)
+    :Masukkan ulang B;
+  endwhile (tidak)
+  |Absorb|
+  :Tampilkan tree dan parameter;
+else (tidak)
+  :Tampilkan error: tidak ada kebutuhan input;
+  stop
+endif
+
+|Compiler|
+:Petakan tree ke BAS, OR, AND, dan INH;
+:Bentuk objek Defense serta label sumber;
+
+|Thinker|
+:Enumerasi subset pertahanan;
+while (Masih ada subset?) is (ya)
+  :Hitung total κ_D;
+  if (Total κ_D <= B?) then (ya)
+    :Evaluasi tree dan hitung S_δ;
+    :Simpan konfigurasi feasible;
+  else (tidak)
+    :Abaikan konfigurasi di atas budget;
+  endif
+endwhile (tidak)
+:Urutkan feasible dengan min_lower;
+:Telusuri BAS pada jalur residual minimum;
+
+|Compiler|
+:Petakan ID BAS dan pertahanan ke label sumber;
+:Format laporan hasil;
+
+|Pengguna|
+:Tampilkan ranking, konfigurasi terbaik,
+biaya, sisa budget, S_δ, dan BAS prioritas;
+stop
+@enduml

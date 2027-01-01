@@ -4,12 +4,12 @@ Diagram dibuat berdasarkan implementasi dan dokumentasi MCF saat ini. Berkas `.p
 
 ## Use Case dan Class
 
-- [`use_case.puml`](./use_case.puml) — aktor dan layanan utama MCF.
+- [`use_case.puml`](./use_case.puml) — use case dengan aktor Analis, dikelompokkan menjadi persiapan input, analisis pertahanan, dan hasil. Tata letak monokrom dirancang agar terbaca saat dicetak.
 - [`class.puml`](./class.puml) — model data serta relasi antarkelas Absorb, Compiler, dan Thinker.
 
 ## Activity — lima proses
 
-Alur activity utama sekarang dipecah menjadi lima diagram agar tiap tahap lebih mudah direview:
+Alur activity utama dipecah menjadi lima diagram agar tiap tahap lebih mudah direview:
 
 1. [`activity_01_import_xml.puml`](./activity_01_import_xml.puml) — memilih, memvalidasi, dan mem-parsing XML serta role node.
 2. [`activity_02_collect_inputs.puml`](./activity_02_collect_inputs.puml) — menentukan kebutuhan lalu mengumpulkan β_A, β_D, κ_D, dan budget B.

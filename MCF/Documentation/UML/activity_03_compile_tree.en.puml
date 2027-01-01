@@ -1,4 +1,5 @@
 @startuml
+' English-language labels.
 |Compiler|
 start
 :Receive source tree and budget B;

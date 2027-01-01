@@ -1,0 +1,23 @@
+@startuml
+' Keterangan berbahasa Indonesia.
+|Compiler|
+start
+:Terima tree sumber dan budget B;
+:Pastikan root berperan sebagai Attacker;
+:Telusuri node dan kumpulkan anak Attacker efektif;
+if (Apakah node Attacker memiliki anak serangan?) then (ya)
+  :Petakan refinement conjunctive ke AND;
+  :Petakan refinement disjunctive ke OR;
+  :Kompilasi anak secara rekursif;
+else (tidak)
+  :Pastikan interval β_A tersedia;
+  :Buat BAS dan beri label sumbernya;
+endif
+:Temukan opsi Defender pada cabang terkait;
+:Pastikan β_D dan κ_D tersedia;
+:Buat Defense dengan μ=1;
+:Pasang INH pada leluhur Attacker terdekat;
+:Buat CompiledTree dan peta label;
+:Kembalikan model evaluator, Defense, dan B;
+stop
+@enduml

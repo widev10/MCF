@@ -1,0 +1,20 @@
+@startuml
+' Keterangan berbahasa Indonesia.
+|Thinker|
+start
+:Terima model evaluator, daftar Defense, dan B;
+:Validasi ID Defense dan budget;
+:Siapkan semua subset aktif/nonaktif;
+while (Masih ada subset?) is (ya)
+  :Hitung total biaya deployment κ_D;
+  if (Apakah total κ_D <= B?) then (ya)
+    :Evaluasi BAS, OR, AND, dan INH;
+    :Minimalkan himpunan interval S_δ;
+    :Simpan DefenseConfiguration yang feasible;
+  else (tidak)
+    :Abaikan subset yang melebihi budget;
+  endif
+endwhile (tidak)
+:Kembalikan konfigurasi yang feasible;
+stop
+@enduml

@@ -1,4 +1,5 @@
 @startuml
+' English-language labels.
 |User|
 start
 :Select XML file via argument,

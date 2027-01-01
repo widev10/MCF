@@ -1,4 +1,5 @@
 @startuml
+' English-language labels.
 |Thinker|
 start
 :Receive all feasible configurations;

@@ -1,0 +1,71 @@
+@startuml
+' English-language labels.
+|User|
+start
+:Select XML file via argument,
+dialog, or terminal;
+
+|Absorb|
+:Normalize path, load XML,
+and validate structure;
+while (Is path or XML invalid?) is (yes)
+  :Display error;
+  if (Argument-based CLI mode?) then (yes)
+    stop
+  else (no)
+    |User|
+    :Select or enter another path;
+    |Absorb|
+    :Normalize path, load XML,
+and validate structure;
+  endif
+endwhile (no)
+
+:Parse ADTNode recursively;
+:Derive role from switchRole;
+:Determine input requirements through Compiler;
+if (Are there BAS nodes or defense options?) then (yes)
+  |User|
+  :Enter β_A for each Attack BAS;
+  :Enter β_D and κ_D for each defense option;
+  while (Is any input invalid?) is (yes)
+    :Re-enter the requested values;
+  endwhile (no)
+  :Enter defense budget B;
+  while (Is B invalid?) is (yes)
+    :Re-enter B;
+  endwhile (no)
+  |Absorb|
+  :Display the tree and parameters;
+else (no)
+  :Display error: no input requirements;
+  stop
+endif
+
+|Compiler|
+:Map the tree to BAS, OR, AND, and INH;
+:Create Defense objects and source labels;
+
+|Thinker|
+:Enumerate defense subsets;
+while (Are subsets remaining?) is (yes)
+  :Calculate total κ_D;
+  if (Is total κ_D <= B?) then (yes)
+    :Evaluate tree and calculate S_δ;
+    :Store feasible configuration;
+  else (no)
+    :Ignore configuration over budget;
+  endif
+endwhile (no)
+:Rank feasible configurations by min_lower;
+:Trace BAS nodes on the minimum residual path;
+
+|Compiler|
+:Map BAS and defense IDs to source labels;
+:Format the result report;
+
+|User|
+:Display ranking, best configuration,
+cost, remaining budget, S_δ, and priority BAS;
+stop
+@enduml

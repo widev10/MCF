@@ -1,4 +1,5 @@
 @startuml
+' Keterangan berbahasa Indonesia.
 |Pengguna|
 start
 :Pilih file XML via argumen,

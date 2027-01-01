@@ -1,4 +1,5 @@
 @startuml
+' English-language labels.
 skinparam classAttributeIconSize 0
 
 package "Absorb" {
@@ -107,14 +108,14 @@ package "Thinker" {
 
 ADTNode ..|> SourceNode
 ADTNode "1" *-- "0..*" ADTNode : children
-AbsorbCLI ..> ADTNode : membentuk dan mengisi
-AbsorbCLI ..> CompilerAPI : menyerahkan tree dan budget
-CompilerAPI ..> InputRequirement : menentukan input
-CompilerAPI ..> CompiledTree : mengompilasi
-CompilerAPI ..> ThinkerAPI : meminta analisis
+AbsorbCLI ..> ADTNode : creates and populates
+AbsorbCLI ..> CompilerAPI : passes tree and budget
+CompilerAPI ..> InputRequirement : determines inputs
+CompilerAPI ..> CompiledTree : compiles
+CompilerAPI ..> ThinkerAPI : requests analysis
 CompiledTree *-- "1" TreeNode : root
 CompiledTree o-- "0..*" Defense : defenses
-CompiledTree ..> ADTNode : label sumber
+CompiledTree ..> ADTNode : source labels
 TreeNode --> NodeKind
 TreeNode "1" *-- "0..*" TreeNode : children
 TreeNode --> "0..1" Interval : attack_cost
@@ -124,5 +125,5 @@ Defense --> Interval : penalty β_D
 DefenseConfiguration --> IntervalSet : result S_δ
 TreeAnalysis o-- "0..*" DefenseConfiguration : feasible / ranked
 ImportedTreeAnalysis o-- "0..*" DefenseConfiguration : feasible / ranked
-ImportedTreeAnalysis o-- "0..*" AttackNodePriority : prioritas
+ImportedTreeAnalysis o-- "0..*" AttackNodePriority : priority nodes
 @enduml

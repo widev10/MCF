@@ -1,4 +1,5 @@
 @startuml
+' English-language labels.
 ' Monochrome layout optimized for print and journal figures.
 top to bottom direction
 skinparam shadowing false
